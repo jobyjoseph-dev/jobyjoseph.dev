@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-zinc-950 text-zinc-100 antialiased;
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+}
+
+a {
+  @apply transition-colors;
+}
+
+.prose-content h2 {
+  @apply mt-10 mb-3 text-2xl font-semibold text-zinc-100;
+}
+.prose-content h3 {
+  @apply mt-6 mb-2 text-xl font-semibold text-zinc-100;
+}
+.prose-content p {
+  @apply my-4 leading-7 text-zinc-300;
+}
+.prose-content ul {
+  @apply my-4 ml-6 list-disc text-zinc-300;
+}
+.prose-content ol {
+  @apply my-4 ml-6 list-decimal text-zinc-300;
+}
+.prose-content a {
+  @apply text-sky-400 underline underline-offset-4 hover:text-sky-300;
+}
+.prose-content code {
+  @apply rounded bg-zinc-800 px-1.5 py-0.5 text-sm text-zinc-100;
+}
+.prose-content pre {
+  @apply my-4 overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-900 p-4 text-sm;
+}
+.prose-content pre code {
+  @apply bg-transparent p-0;
+}
+.prose-content blockquote {
+  @apply my-4 border-l-4 border-zinc-700 pl-4 text-zinc-400 italic;
+}
