@@ -17,5 +17,5 @@ export const nav = [
   { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Blog" },
-  { href: "/videos", label: "Videos" },
+  // { href: "/videos", label: "Videos" }, // re-enable once the YouTube channel is ready
 ] as const;
