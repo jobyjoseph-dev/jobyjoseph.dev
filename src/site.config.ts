@@ -7,7 +7,7 @@ export const site = {
   youtubeChannelId: "",
   socials: {
     github: "https://github.com/jobyjoseph-dev",
-    youtube: "https://www.youtube.com/@YOUR_HANDLE", // TODO: replace with real channel
+    youtube: "", // TODO: add channel URL; link is hidden while empty
     linkedin: "https://www.linkedin.com/in/jobyjoseph20",
   },
 } as const;

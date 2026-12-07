@@ -14,14 +14,14 @@ const fmt = (d: Date) =>
 <Layout title="Videos" description="Videos I've published on YouTube.">
   <div class="mb-8 flex items-end justify-between">
     <h1 class="text-3xl font-semibold tracking-tight text-zinc-100">Videos</h1>
-    <a
+    {site.socials.youtube && <a
       href={site.socials.youtube}
       target="_blank"
       rel="noopener"
       class="text-sm text-sky-400 hover:text-sky-300"
     >
       Subscribe on YouTube →
-    </a>
+    </a>}
   </div>
 
   <ul class="grid gap-6 sm:grid-cols-2">
