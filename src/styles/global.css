@@ -49,3 +49,15 @@ a {
 .prose-content blockquote {
   @apply my-4 border-l-4 border-zinc-700 pl-4 text-zinc-400 italic;
 }
+.prose-content strong {
+  @apply font-semibold text-zinc-100;
+}
+.prose-content table {
+  @apply my-6 w-full border-collapse text-sm;
+}
+.prose-content th {
+  @apply border-b border-zinc-700 px-3 py-2 text-left font-semibold text-zinc-100;
+}
+.prose-content td {
+  @apply border-b border-zinc-900 px-3 py-2 align-top text-zinc-300;
+}
