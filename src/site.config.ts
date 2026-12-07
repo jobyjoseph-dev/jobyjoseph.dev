@@ -3,6 +3,8 @@ export const site = {
   tagline: "Engineer, builder, writer.",
   bio: "I build things on the web and share what I learn through writing and video.",
   url: "https://jobyjoseph.dev",
+  // Channel ID (starts with "UC") from youtube.com/account_advanced. Needed for auto-fetching videos.
+  youtubeChannelId: "",
   socials: {
     github: "https://github.com/jobyjoseph-dev",
     youtube: "https://www.youtube.com/@YOUR_HANDLE", // TODO: replace with real channel
