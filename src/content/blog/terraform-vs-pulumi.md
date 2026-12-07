@@ -30,6 +30,8 @@ The short version: **Terraform is the better default when readability and a shar
 
 ## What the migration taught me
 
+![A four-step flow: start with Terraform, import existing resources, build a thin typed library, then run Pulumi with TypeScript. A band beneath shows that guardrails live at the cloud layer and stay constant throughout.](/images/terraform-vs-pulumi-migration.svg)
+
 **1. Don't translate line by line.** Conversion tools can give you a starting point, but a direct translation just recreates Terraform's structure in a more complicated form. Decide what the target design should look like first, then migrate towards it.
 
 **2. Adopt existing resources; don't recreate them.** Import what already exists so nothing is destroyed and rebuilt. Expect to find drift you didn't know about. That is a benefit of the exercise, but it needs time and patience.
