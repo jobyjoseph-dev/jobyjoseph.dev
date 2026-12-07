@@ -3,12 +3,10 @@ export const site = {
   tagline: "Engineer, builder, writer.",
   bio: "I build things on the web and share what I learn through writing and video.",
   url: "https://jobyjoseph.dev",
-  email: "unique.joby@gmail.com",
   socials: {
-    github: "https://github.com/jobyjoseph",
-    youtube: "https://www.youtube.com/@jobyjoseph",
-    x: "https://x.com/jobyjoseph",
-    linkedin: "https://www.linkedin.com/in/jobyjoseph",
+    github: "https://github.com/jobyjoseph-dev",
+    youtube: "https://www.youtube.com/@YOUR_HANDLE", // TODO: replace with real channel
+    linkedin: "https://www.linkedin.com/in/jobyjoseph20",
   },
 } as const;
 
