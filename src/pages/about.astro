@@ -4,7 +4,16 @@ import { site } from "../site.config";
 ---
 
 <Layout title="About" description={site.bio}>
-  <h1 class="mb-8 text-3xl font-semibold tracking-tight text-zinc-100">About</h1>
+  <div class="mb-8 flex items-center gap-5">
+    <img
+      src="/images/joby.jpg"
+      alt={`Portrait of ${site.name}`}
+      width="96"
+      height="96"
+      class="h-24 w-24 rounded-full border border-zinc-800 object-cover"
+    />
+    <h1 class="text-3xl font-semibold tracking-tight text-zinc-100">About</h1>
+  </div>
   <div class="prose-content">
     <p>Hi, I'm Joby. Currently at Quantium.</p>
     <p>
