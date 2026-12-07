@@ -4,7 +4,11 @@ import Layout from "../layouts/Layout.astro";
 import { site } from "../site.config";
 
 const projects = (await getCollection("projects"))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .sort(
+    (a, b) =>
+      Number(b.data.featured) - Number(a.data.featured) ||
+      b.data.date.valueOf() - a.data.date.valueOf(),
+  )
   .slice(0, 3);
 
 const posts = (await getCollection("blog", ({ data }) => !data.draft))
@@ -48,7 +52,9 @@ const fmt = (d: Date) =>
           {projects.map((p) => (
             <li class="rounded-lg border border-zinc-900 p-5 hover:border-zinc-700">
               <div class="flex items-baseline justify-between gap-4">
-                <h3 class="text-base font-medium text-zinc-100">{p.data.title}</h3>
+                <h3 class="text-base font-medium text-zinc-100">
+                  <a href={`/projects/${p.id}`} class="hover:text-white hover:underline">{p.data.title}</a>
+                </h3>
                 <span class="text-xs text-zinc-500">{fmt(p.data.date)}</span>
               </div>
               <p class="mt-2 text-sm text-zinc-400">{p.data.description}</p>
