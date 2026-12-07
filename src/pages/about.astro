@@ -1,0 +1,46 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site } from "../site.config";
+---
+
+<Layout title="About" description={site.bio}>
+  <h1 class="mb-8 text-3xl font-semibold tracking-tight text-zinc-100">About</h1>
+  <div class="prose-content">
+    <p>Hi, I'm Joby.</p>
+    <p>
+      I'm a Senior Platform Engineer working across Google Cloud and Azure. My day-to-day is turning
+      infrastructure into safe, repeatable building blocks, using Terraform and Pulumi (TypeScript),
+      with governance, identity and sensible defaults built in so teams can move quickly without
+      reinventing the guardrails.
+    </p>
+    <p>
+      I'm now focused on the platform side of AI: the identity, networking, cost and governance
+      foundations that need to be right before teams start deploying AI workloads.
+    </p>
+
+    <h2>Beyond the day job</h2>
+    <ul>
+      <li><strong>Teach.</strong> I'm a Udemy instructor.</li>
+      <li>
+        <strong>Write.</strong> This blog covers platform engineering, infrastructure as code and AI
+        platforms, drawing on lessons from real migrations and real mistakes.
+      </li>
+      <li>
+        <strong>Speak.</strong> I'm a Toastmaster, because explaining complex systems clearly is a
+        skill worth practising.
+      </li>
+    </ul>
+
+    <h2>Certifications</h2>
+    <ul>
+      <li>Google Cloud Professional Cloud Architect</li>
+      <li>Microsoft Azure Fundamentals (AZ-900)</li>
+    </ul>
+
+    <p>
+      If you'd like to compare notes on platform engineering or AI infrastructure, find me on
+      <a href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn</a> or
+      <a href={site.socials.github} target="_blank" rel="noopener">GitHub</a>.
+    </p>
+  </div>
+</Layout>

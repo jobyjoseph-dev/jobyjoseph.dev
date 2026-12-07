@@ -1,7 +1,7 @@
 export const site = {
   name: "Joby Joseph",
-  tagline: "Engineer, builder, writer.",
-  bio: "I build things on the web and share what I learn through writing and video.",
+  tagline: "Senior Platform Engineer.",
+  bio: "I turn infrastructure into safe, repeatable building blocks on Google Cloud and Azure, and write about platform engineering, infrastructure as code and AI platforms.",
   url: "https://jobyjoseph.dev",
   // Channel ID (starts with "UC") from youtube.com/account_advanced. Needed for auto-fetching videos.
   youtubeChannelId: "",
@@ -14,6 +14,7 @@ export const site = {
 
 export const nav = [
   { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Blog" },
   { href: "/videos", label: "Videos" },
