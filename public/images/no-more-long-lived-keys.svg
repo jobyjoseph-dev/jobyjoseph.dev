@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">No more long-lived keys</title>
+  <desc id="d">A four-step flow: a GitHub Actions job requests a signed identity token, presents it to GCP or Azure, the cloud checks its trust rules, and the job deploys with a short-lived access token. A band beneath shows that no stored keys are involved.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#71717a"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="630" fill="#09090b"/>
+
+  <text x="60" y="84" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="42" font-weight="600" fill="#f4f4f5">No more long-lived keys</text>
+  <text x="60" y="124" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="22" fill="#a1a1aa">GitHub Actions to GCP and Azure with short-lived tokens</text>
+
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+    <rect x="60" y="180" width="240" height="190" rx="14" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
+    <text x="82" y="214" font-size="14" font-weight="600" letter-spacing="1.5" fill="#38bdf8">1 · ASK</text>
+    <text x="82" y="254" font-size="24" font-weight="600" fill="#f4f4f5">Identity token</text>
+    <text x="82" y="292" font-size="15" fill="#a1a1aa">The job asks GitHub for</text>
+    <text x="82" y="314" font-size="15" fill="#a1a1aa">a signed token naming</text>
+    <text x="82" y="336" font-size="15" fill="#a1a1aa">repo, branch, environment</text>
+
+    <rect x="340" y="180" width="240" height="190" rx="14" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
+    <text x="362" y="214" font-size="14" font-weight="600" letter-spacing="1.5" fill="#38bdf8">2 · PRESENT</text>
+    <text x="362" y="254" font-size="24" font-weight="600" fill="#f4f4f5">Send to cloud</text>
+    <text x="362" y="292" font-size="15" fill="#a1a1aa">The same token goes to</text>
+    <text x="362" y="314" font-size="15" fill="#a1a1aa">GCP or Azure; no secret</text>
+    <text x="362" y="336" font-size="15" fill="#a1a1aa">is stored anywhere</text>
+
+    <rect x="620" y="180" width="240" height="190" rx="14" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
+    <text x="642" y="214" font-size="14" font-weight="600" letter-spacing="1.5" fill="#38bdf8">3 · VERIFY</text>
+    <text x="642" y="254" font-size="24" font-weight="600" fill="#f4f4f5">Trust rules</text>
+    <text x="642" y="292" font-size="15" fill="#a1a1aa">The cloud checks the</text>
+    <text x="642" y="314" font-size="15" fill="#a1a1aa">signature and your</text>
+    <text x="642" y="336" font-size="15" fill="#a1a1aa">conditions or subject</text>
+
+    <rect x="900" y="180" width="240" height="190" rx="14" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
+    <text x="922" y="214" font-size="14" font-weight="600" letter-spacing="1.5" fill="#38bdf8">4 · DEPLOY</text>
+    <text x="922" y="254" font-size="24" font-weight="600" fill="#f4f4f5">Short-lived token</text>
+    <text x="922" y="292" font-size="15" fill="#a1a1aa">The job deploys, then</text>
+    <text x="922" y="314" font-size="15" fill="#a1a1aa">the token expires on</text>
+    <text x="922" y="336" font-size="15" fill="#a1a1aa">its own</text>
+  </g>
+
+  <g stroke="#71717a" stroke-width="2" fill="none">
+    <line x1="304" y1="275" x2="336" y2="275" marker-end="url(#arrow)"/>
+    <line x1="584" y1="275" x2="616" y2="275" marker-end="url(#arrow)"/>
+    <line x1="864" y1="275" x2="896" y2="275" marker-end="url(#arrow)"/>
+  </g>
+
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+    <rect x="60" y="430" width="1080" height="130" rx="14" fill="#0c1a24" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="90" y="480" font-size="14" font-weight="600" letter-spacing="1.5" fill="#38bdf8">NOTHING STORED</text>
+    <text x="90" y="520" font-size="24" font-weight="600" fill="#f4f4f5">No keys in CI secrets: nothing to steal, nothing to rotate</text>
+  </g>
+</svg>

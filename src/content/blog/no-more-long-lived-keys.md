@@ -26,6 +26,8 @@ This works through OpenID Connect (OIDC), and the flow is the same on both cloud
 3. The cloud checks the signature and your trust rules, and if they match, exchanges the token for a short-lived access token.
 4. The job uses that access token to deploy. Nothing is stored anywhere.
 
+![A four-step flow: the job asks GitHub for a signed identity token, presents it to GCP or Azure, the cloud checks its trust rules, and the job deploys with a short-lived access token. No keys are stored in CI secrets.](/images/no-more-long-lived-keys.svg)
+
 For this to work, the workflow needs permission to request the identity token:
 
 ```yaml

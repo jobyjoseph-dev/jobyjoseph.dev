@@ -1,11 +1,17 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+import Comments from "../../components/Comments.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
+
+const ogImages: Record<string, string> = {
+  "terraform-vs-pulumi": "/images/terraform-vs-pulumi-migration.png",
+  "no-more-long-lived-keys": "/images/no-more-long-lived-keys.png",
+};
 
 const { post } = Astro.props;
 const { Content } = await render(post);
@@ -17,7 +23,7 @@ const fmt = (d: Date) =>
 <Layout
   title={post.data.title}
   description={post.data.description}
-  image={post.id === "terraform-vs-pulumi" ? "/images/terraform-vs-pulumi-migration.png" : undefined}
+  image={ogImages[post.id]}
 >
   <article>
     <header class="mb-8">
@@ -36,6 +42,8 @@ const fmt = (d: Date) =>
       <Content />
     </div>
   </article>
+
+  <Comments />
 
   <p class="mt-12 text-sm">
     <a href="/blog" class="text-sky-400 hover:text-sky-300">← All posts</a>
