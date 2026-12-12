@@ -7,7 +7,7 @@ tags: ["ai", "aks", "azure", "mcp", "security"]
 
 An AI agent should reach an AKS cluster through a tool server, using a narrow Azure identity, and never through a kubeconfig it holds itself. Reads go through the tool server. Changes go through Git.
 
-Platform teams are starting to let agents diagnose clusters, explain failures and propose fixes. The hard question is not what the agent can say. It is what the agent can touch. This post walks through a connection pattern that keeps the cluster's own controls in charge: the path, the identity, the network and the guardrails.
+Platform teams are starting to let agents diagnose clusters, explain failures and propose fixes. The hard question is not what the agent can say. It is what the agent can touch. This post walks through a connection pattern that keeps the cluster's own controls in charge: the path, the identity, the network and the guardrails. The same pattern on Google Cloud is in [How an AI agent connects to a GKE cluster](/blog/how-an-ai-agent-connects-to-gke/).
 
 ## Agents should never hold the keys
 
