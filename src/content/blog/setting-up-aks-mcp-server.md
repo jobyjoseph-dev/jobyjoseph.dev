@@ -7,17 +7,17 @@ tags: ["ai", "aks", "azure", "mcp", "security"]
 
 The AKS MCP server is Microsoft's open-source tool server that lets an AI agent work with AKS clusters. Start it read-only, limited to approved namespaces, and authenticated as a managed identity rather than a person.
 
-This post covers the prerequisites, the two deployment models, the main settings and a way to verify the result. It follows the project's own documentation, and flags where that documentation differs between sources.
+I'll go through prerequisites, the two deployment models, the main settings and how to check it works. I've followed the project's own docs and noted where they disagree with each other.
 
 ## Prerequisites
 
-You need three things in place before you install anything.
+Before you install anything you need three things.
 
 - Azure CLI on your path, signed in with `az login`. The server uses it for Azure operations.
 - An AKS cluster you have permission to access. The server uses your current kubeconfig context.
 - A local machine to run it on. Building from source also needs Go 1.24 or later, Bash and GNU Make 4 or later, per the project README.
 
-Settings in this post follow the README and the Microsoft Learn page as they stood in November 2026. The project moves quickly, so check the current README before you rely on a flag.
+Settings in this post follow the README and the Microsoft Learn page as they stood in November 2026. The project moves fast, so check the current README before relying on a flag.
 
 ## Choosing a deployment model
 
@@ -28,7 +28,7 @@ Run the server locally over stdio unless you accept running an unsupported shape
 | Local stdio subprocess | Supported and recommended | One engineer or one agent host, signed in with its own identity |
 | In-cluster, streamable HTTP | Demonstrated in a 2025 AKS blog post; the README lists it as unsupported | A shared server for several clients, if you accept the support risk |
 
-The in-cluster pattern is covered later in this post, with its caveats. Decide deliberately: a shared server gives you central logs and one identity to govern, but you carry the support risk yourself.
+The in-cluster pattern is covered later in this post, with its caveats. A shared server gives you central logs and one identity to govern, but the support risk is yours.
 
 ## Running it locally
 
@@ -93,7 +93,7 @@ If `AZURE_SUBSCRIPTION_ID` is set, the server runs `az account set` after loggin
 
 Whatever identity wins, the server inherits its permissions. All actions are constrained by Kubernetes RBAC and Azure RBAC, and the server grants nothing extra. Give an agent its own identity with a read-only Azure role and a read-only Kubernetes role, for example the built-in Azure Kubernetes Service RBAC Reader. Confirm the role names in your tenant.
 
-Treat the README's security notes as binding:
+Take the README's security notes seriously:
 
 - Anyone who can invoke the tools effectively has the full Azure and Kubernetes privileges of the server's identity.
 - `--access-level` is not a security boundary against a deliberately malicious caller.

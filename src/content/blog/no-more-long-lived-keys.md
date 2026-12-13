@@ -5,19 +5,19 @@ date: 2026-12-07
 tags: ["gcp", "azure", "github-actions", "security", "platform-engineering"]
 ---
 
-Somewhere in most organisations there is a cloud key sitting in a CI secret. It was created for a pipeline years ago, it has more permissions than anyone remembers granting, and nobody is quite sure who would notice if it leaked.
+Most organisations have a cloud key sitting in a CI secret somewhere. It was made for a pipeline years ago, it has more permissions than anyone remembers giving it, and nobody's sure who would notice if it leaked.
 
-The good news is that you can get rid of it. Both GCP and Azure can trust GitHub Actions directly, so the pipeline proves who it is and receives a token that expires on its own. There is nothing stored to steal and nothing to rotate. It has become my default whenever a pipeline needs to reach GCP or Azure, and the more I've used it, the more I've found that the setup is easy but the details are unforgiving.
+You can get rid of it. Both GCP and Azure can trust GitHub Actions directly, so the pipeline proves who it is and gets a token that expires on its own. Nothing is stored and nothing needs rotating. It's now my default whenever a pipeline needs to reach GCP or Azure. The setup is easy, but the details are unforgiving.
 
-In this post I'll cover how the idea works, how to set it up on each cloud, where the two differ, and the hardening steps that people skip.
+Below: how it works, how to set it up on each cloud, where the two differ, and the hardening steps people skip.
 
 ## The problem with stored keys
 
 A stored key is a standing risk. It works from anywhere, it works at any time, and it works until someone revokes it. Rotation helps, but it adds operational work and still leaves a window in which a leaked key is valid.
 
-What you actually want is for access to be tied to *who is asking* (this repository, this branch, this environment) and to expire within minutes or hours.
+What you want is access tied to *who is asking* (this repository, this branch, this environment) that expires within minutes or hours.
 
-## The idea in plain English
+## How it works
 
 This works through OpenID Connect (OIDC), and the flow is the same on both clouds:
 
@@ -126,9 +126,9 @@ The **subject** is what ties the credential to a specific context, and its forma
 
 GCP gives you more flexibility in expressing who may get in. Azure is simpler but stricter: because the subject must match exactly, you typically end up with one credential per environment or branch.
 
-## Lock it down: the part people skip
+## Locking it down
 
-Moving to short-lived tokens is a big step forward, but only if the trust rules are tight.
+Short-lived tokens only help if the trust rules are tight.
 
 **1. Split plan from apply.** Give pull request jobs a read-only identity so they can run a plan. Allow write permissions only for an identity that is tied to a protected environment with required reviewers. Otherwise anyone who can open a pull request can potentially change infrastructure.
 
@@ -145,14 +145,14 @@ Moving to short-lived tokens is a big step forward, but only if the trust rules 
 - **Missing `id-token: write`.** The job can't request a token at all.
 - **A subject that doesn't match exactly.** On Azure, an incorrect subject is accepted when you create the credential, and the failure only shows up when the pipeline tries to log in. Check capitalisation and the environment name.
 - **Testing too soon.** Changes on both clouds can take a few minutes to propagate, so a first attempt may fail even when the configuration is right.
-- **A renamed repository.** The subject changes with the name, so trust breaks. That's annoying, but it's also a reminder that the trust is tied to identity.
+- **A renamed repository.** The subject changes with the name, so trust breaks. Annoying, but it shows the trust really is tied to identity.
 - **Mixing up the project number and project ID** on GCP, in the principal member string.
 
 ## What this means for Terraform and Pulumi
 
 The same approach works for infrastructure as code. Once the login step has run, current versions of the major Terraform and Pulumi providers for both clouds can pick up the federated identity from the environment, so your code doesn't need to change. For example, the azurerm Terraform provider can authenticate with OIDC, the Google provider reads the credentials that the authentication step configures, and Pulumi's providers for both clouds support the same approach. Check each provider's documentation for the exact settings, since they differ by provider and version.
 
-## A short checklist
+## Checklist
 
 - [ ] The workflow has `id-token: write`
 - [ ] The GCP provider has an attribute condition, ideally based on numeric IDs
@@ -162,6 +162,6 @@ The same approach works for infrastructure as code. Once the login step has run,
 - [ ] Third-party actions are pinned to a commit SHA
 - [ ] No cloud keys remain in CI secrets, and the old ones are revoked
 
-## Why this matters beyond CI
+## Beyond CI
 
-Identity is the foundation of any platform, and it matters even more for AI platforms, where pipelines, agents and services all need access to powerful resources. Getting the habit right at the CI layer, where credentials are short-lived and scoped to who is asking, is a good first step towards getting it right everywhere else.
+The same idea applies to AI platforms, where pipelines, agents and services all need access to powerful resources. CI is a good place to practise it first.

@@ -5,19 +5,19 @@ date: 2026-12-13
 tags: ["ai", "aks", "azure", "mcp", "security"]
 ---
 
-An AI agent should reach an AKS cluster through a tool server, using a narrow Azure identity, and never through a kubeconfig it holds itself. Reads go through the tool server. Changes go through Git.
+Don't give an AI agent a kubeconfig for your AKS cluster. Let it go through a tool server that runs with a narrow Azure identity, and send anything that changes the cluster through Git.
 
-Platform teams are starting to let agents diagnose clusters, explain failures and propose fixes. The hard question is not what the agent can say. It is what the agent can touch. This post walks through a connection pattern that keeps the cluster's own controls in charge: the path, the identity, the network and the guardrails. The same pattern on Google Cloud is in [How an AI agent connects to a GKE cluster](/blog/how-an-ai-agent-connects-to-gke/).
+More platform teams are letting agents diagnose clusters, explain failures and propose fixes. The hard question isn't what the agent can say, it's what the agent can touch. This post covers a connection pattern that leaves the cluster's own controls in charge: path, identity, network and guardrails. The same pattern on Google Cloud is in [How an AI agent connects to a GKE cluster](/blog/how-an-ai-agent-connects-to-gke/).
 
-## Agents should never hold the keys
+## Don't give the agent the keys
 
-An agent's reasoning is probabilistic, so its permissions must not be. Give it a tool interface, not credentials.
+An agent's reasoning is probabilistic, so its permissions shouldn't be. Give it a tool interface instead of credentials.
 
 - No kubeconfig or admin certificate on the agent's host or in its prompt.
 - No long-lived secrets. Use short-lived tokens issued to a managed identity.
 - Limits are enforced by Azure and Kubernetes, not by the agent's instructions.
 
-The AKS-MCP project states the stakes plainly: anyone who can invoke its tools effectively has the full Azure and Kubernetes privileges of the identity it runs under, including the ability to obtain reusable credentials. The identity's scope is therefore your security boundary.
+The AKS-MCP project is blunt about this: anyone who can call its tools effectively has the full Azure and Kubernetes privileges of the identity it runs as, including the ability to get reusable credentials. So that identity's scope is your security boundary.
 
 ## The connection path
 
@@ -46,22 +46,22 @@ Keep the Kubernetes API private. Use a private AKS cluster and run the tool serv
 
 Hosting the server centrally also gives you one place for evidence. Microsoft notes that central deployment keeps authentication and audit trails in one place, with logs showing every tool invocation.
 
-One caution: the project's supported transports and deployment models have been described differently in different places. Check the current AKS-MCP README before you commit to a hosting design.
+A warning: the docs describe the supported transports and deployment models differently in different places. Read the current AKS-MCP README before you settle on a hosting design.
 
 ## Reads through the tool server, writes through Git
 
-Diagnostics are safe to automate. Changes are not. When the agent needs to change something, it opens a pull request against the repository that defines the cluster: Flux or Argo CD manifests for workloads, Terraform or Pulumi for cluster-level resources.
+Diagnostics are fine to automate. Changes aren't. If the agent wants to change something, it opens a pull request against the repository that defines the cluster: Flux or Argo CD manifests for workloads, Terraform or Pulumi for cluster-level resources.
 
-Your normal review, policy checks and apply pipeline then run. The pull request is the approval step, the audit record and the rollback in one. Humans keep the final say in production. If you allow direct writes at all, confine them to sandbox clusters.
+Your usual review, policy checks and pipeline run from there. The pull request doubles as the approval, the audit record and the rollback. A human still signs off for production, and if you allow direct writes at all, keep them to sandbox clusters.
 
 ## Guardrails and audit
 
-Assume the agent will eventually be wrong, and make sure the cluster can say no.
+The agent will get something wrong eventually, so the cluster needs to be able to say no.
 
 - **Admission control.** Azure Policy for Kubernetes or Gatekeeper rejects non-compliant objects, whoever or whatever submitted them.
 - **Audit logs.** Turn on AKS control-plane diagnostic logs and keep the tool server's logs beside them, so each action traces to an agent identity and a request.
-- **A fast off switch.** Removing the identity's role assignment cuts its access at once. Rehearse it before you need it.
-- **Small blast radius.** Start in a non-production cluster with read-only access, and widen only as the evidence supports it.
+- **A fast off switch.** Removing the identity's role assignment cuts access immediately. Try it once before you need it.
+- **Small blast radius.** Start on a non-production cluster, read-only, and widen access once you've seen it behave.
 
 ## Checklist before you connect an agent
 
