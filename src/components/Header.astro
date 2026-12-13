@@ -17,6 +17,13 @@ import { site, nav } from "../site.config";
             </a>
           ))
       }
+      {
+        site.resume && (
+          <a href={site.resume} download class="hover:text-zinc-100">
+            Résumé
+          </a>
+        )
+      }
     </nav>
   </div>
 </header>
